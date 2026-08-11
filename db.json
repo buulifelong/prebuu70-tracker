@@ -1,0 +1,113 @@
+{
+  "lastSync": "2026-08-11T03:07:15.499Z",
+  "faculties": [
+    {
+      "id": 1,
+      "faculty": "คณะมนุษยศาสตร์และสังคมศาสตร์",
+      "clickCount": 1,
+      "targetUrl": "https://drive.google.com/file/d/1oggRyX8xsEdqd7_ZEy3wbdNnDWE2kzT1/view?usp=sharing"
+    },
+    {
+      "id": 2,
+      "faculty": "คณะรัฐศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/19G7WwsAu3n9yKLrLcRwvV_5ZETHDLih8/view?usp=sharing"
+    },
+    {
+      "id": 3,
+      "faculty": "คณะนิติศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1HCZC4aGCdNGUWGqIJFkOMfDpshhUssk7/view?usp=sharing"
+    },
+    {
+      "id": 4,
+      "faculty": "คณะศิลปกรรมศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1QnjePRlMGgJimOyV4H5E9My9_ZF6hbal/view?usp=sharing"
+    },
+    {
+      "id": 5,
+      "faculty": "คณะดนตรีและการแสดง",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1z6oJfdGrbhvIPqoiOtJ3i5Glg50pclnU/view?usp=sharing"
+    },
+    {
+      "id": 6,
+      "faculty": "วิทยาลัยนานาชาติ",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1a1Tw4FXjwz94FlQdLdet-U-chejTSKI8/view?usp=sharing"
+    },
+    {
+      "id": 7,
+      "faculty": "คณะวิทยาศาสตร์และสังคมศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/161WlmwGksj_cY9MwhXxZnYM7MjywzPIc/view?usp=sharing"
+    },
+    {
+      "id": 8,
+      "faculty": "คณะวิทยาศาสตร์การกีฬา",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1AECpHZioTtsipO76G-QyrZsIXrafdB2Z/view?usp=sharing"
+    },
+    {
+      "id": 9,
+      "faculty": "คณะสหเวชศาสตร์",
+      "clickCount": 1,
+      "targetUrl": "https://drive.google.com/file/d/1ux0y0sdVZBnE2lszPRUxj1pBD4A699BD/view?usp=sharing"
+    },
+    {
+      "id": 10,
+      "faculty": "คณะเภสัชศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/10Mvgsma1QfwLsi7V1-eH4d_gQ5U7d9vQ/view?usp=sharing"
+    },
+    {
+      "id": 11,
+      "faculty": "คณะวิทยาศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1c8ldTlhx5SRGHmG5XSCQWKZlBhGIKbb7/view?usp=sharing"
+    },
+    {
+      "id": 12,
+      "faculty": "คณะวิทยาการสารสนเทศ",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1WBEeBcMwccEHAD6016JWKxT2dNJ86DCR/view?usp=sharing"
+    },
+    {
+      "id": 13,
+      "faculty": "คณะวิศวกรรมศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/11zn4JIYpxK66SeuzeIhh9-2Nxmb4jeMK/view?usp=sharing"
+    },
+    {
+      "id": 14,
+      "faculty": "คณะวิทยาศาสตร์และศิลปศาสตร์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1GgeA9M6RgLub5HVJyj9ZYb-3e77X8dWH/view?usp=sharing"
+    },
+    {
+      "id": 15,
+      "faculty": "คณะเทคโนโลยีทางทะเล",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1h_XcWsN_frKU92LPME7Iac3cJHiQAs9z/view?usp=sharing"
+    },
+    {
+      "id": 16,
+      "faculty": "คณะอัญมณี",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/15s3BuEN3d8OyxWLAPoAux09fBJvKnUv4/view?usp=sharing"
+    },
+    {
+      "id": 17,
+      "faculty": "คณะเทคโนโลยีการเกษตร",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1CRVK6Z27TKPJW0fyxJp_BlxgQxlQIJ02/view?usp=sharing"
+    },
+    {
+      "id": 18,
+      "faculty": "คณะโลจิสติกส์",
+      "clickCount": 0,
+      "targetUrl": "https://drive.google.com/file/d/1Z38LTOD96drzIdUE40lLDlSMhQKsuoq7/view?usp=sharing"
+    }
+  ]
+}

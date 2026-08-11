@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { getDashboardData, triggerSync, triggerReset } from './actions';
+import { getDashboardData, triggerSync } from './actions';
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
-  const [resetting, setResetting] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
   const [host, setHost] = useState('');
 
@@ -54,20 +53,60 @@ export default function Dashboard() {
     }
   };
 
-  const handleReset = async () => {
-    if (resetting) return;
-    if (!confirm('Are you sure you want to reset all click counts to 0?')) return;
-    setResetting(true);
-    try {
-      const result = await triggerReset();
-      if (result.success) {
-        setData(result.db);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setResetting(false);
+  // ฟังก์ชันสำหรับ Export ข้อมูลสถิติเป็นไฟล์ CSV สำหรับเปิดใน Excel
+  const exportToExcelCSV = () => {
+    const facultiesList = data?.faculties || [];
+    if (facultiesList.length === 0) {
+      alert("ไม่มีข้อมูลสำหรับส่งออก");
+      return;
     }
+
+    // 1. ดึงวัน-เวลาปัจจุบัน ณ ตอนกด Export
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString("th-TH", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+
+    // 2. กำหนด Header ของไฟล์ (ใส่ \uFEFF เพื่อให้ Excel อ่านภาษาไทยไม่เป็นต่างดาว)
+    let csvContent = "\uFEFF";
+
+    // แสดงบรรทัดหัวเรื่องสรุปและวันที่ดึงข้อมูล
+    csvContent += `รายงานสถิตียอดคลิกลิงก์รายคณะ (PREBUU 70)\n`;
+    csvContent += `วันที่ดึงข้อมูล: "${formattedDate}"\n\n`;
+
+    // หัวคอลัมน์ของตาราง
+    csvContent += `ลำดับ,ชื่อคณะ,ยอดคลิกลิงก์\n`;
+
+    // 3. วนลูปข้อมูลแต่ละคณะ
+    facultiesList.forEach((item, index) => {
+      const no = index + 1;
+      const facultyName = `"${item.faculty || ''}"`;
+      const clicks = item.clickCount || 0;
+
+      csvContent += `${no},${facultyName},${clicks}\n`;
+    });
+
+    // 4. คำนวณยอดรวมทั้งหมดไว้บรรทัดท้ายสุด
+    const totalCount = facultiesList.reduce((sum, f) => sum + (f.clickCount || 0), 0);
+    csvContent += `\n,,ยอดคลิกรวมทั้งหมด: ${totalCount}\n`;
+
+    // 5. สร้างไฟล์และสั่งดาวน์โหลดอัตโนมัติ
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    
+    const dateFileName = now.toISOString().slice(0, 10);
+    link.setAttribute("href", url);
+    link.setAttribute("download", `PREBUU70_Click_Stats_${dateFileName}.csv`);
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const handleCopy = (id, trackingUrl) => {
@@ -113,12 +152,14 @@ export default function Dashboard() {
           >
             {syncing ? 'Syncing...' : 'Sync จาก Google Sheet'}
           </button>
+          
+          {/* ปุ่ม Export Excel (CSV) */}
           <button 
-            className="btn btn-danger" 
-            onClick={handleReset}
-            disabled={resetting}
+            className="btn btn-action" 
+            style={{ backgroundColor: '#10b981', color: '#ffffff', borderColor: '#10b981' }} 
+            onClick={exportToExcelCSV}
           >
-            Reset ยอดคลิก
+            📊 Export Excel
           </button>
         </div>
       </header>
